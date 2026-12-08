@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 *.png.tmp
 *.jpg.tmp
+dist/

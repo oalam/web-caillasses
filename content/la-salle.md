@@ -7,40 +7,45 @@ meta_description: La salle de bloc associative du club Les caillasses à l'Abbay
 
 <div class="salle-grid">
   <div class="salle-main">
-    <p>La salle de bloc du club est une petite salle associative ayant pour but de rendre la pratique de l'escalade abordable au plus de monde possible. Ce sont les bénévoles de l'association qui l'ouvrent et l'entretiennent. Les voies sont ouvertes par les BE assurant les cours ainsi que par certains membres du club.</p>
 
-    <p>Elle est utilisée pour <a href="les-cours.html">les cours</a> (enfants et adultes) à différents horaires de la semaine, ainsi que pour des séances de grimpe libre, 3 fois par semaine (voir horaires ci-dessous).</p>
+La salle de bloc du club est une petite salle associative ayant pour but de rendre la pratique de l'escalade abordable au plus de monde possible. Ce sont les bénévoles de l'association qui l'ouvrent et l'entretiennent. Les voies sont ouvertes par les BE assurant les cours ainsi que par certains membres du club.
 
-    <p>Lors des séances libres, la salle est accessible à tous les membres du club ayant plus de 10 ans.</p>
+Elle est utilisée pour [les cours](les-cours.html) (enfants et adultes) à différents horaires de la semaine, ainsi que pour des séances de grimpe libre, 3 fois par semaine (voir horaires ci-contre).
 
-    <p>Les moins de 10 ans doivent être élèves <a href="les-cours.html">des cours</a>, être accompagnés d'un adulte (qui n'a pas nécessairement à être membre du club s'il ne grimpe pas), avoir complété l'autorisation que vous trouverez <a href="https://drive.google.com/file/d/1FjI-oNOE7zROrou7qcY9-SpItkvknlYB/view?usp=drive_link" target="_blank" rel="noopener">ici</a> ;</p>
+### Conditions d'accès selon l'âge
 
-    <p>Les 10-14 ans doivent être accompagnés d’un adulte qui s’assurera du respect des règles de sécurité de la salle</p>
+- **Plus de 18 ans :** accès libre aux membres du club lors des séances de grimpe libre.
+- **14 - 18 ans :** accès autorisé avec une autorisation parentale sur soi ou déposée à la salle.
+- **10 - 14 ans :** doivent être accompagnés d’un adulte qui s’assurera du respect des règles de sécurité de la salle.
+- **Moins de 10 ans :** doivent être élèves [des cours](les-cours.html), être accompagnés d'un adulte (qui n'a pas nécessairement à être membre du club s'il ne grimpe pas) et avoir complété l'autorisation parentale.
 
-    <p>Les 14-18 ans doivent avoir sur eux (ou laisser à la salle) une autorisation parentale que vous pouvez télécharger <a href="https://drive.google.com/file/d/1FjI-oNOE7zROrou7qcY9-SpItkvknlYB/view?usp=drive_link" target="_blank" rel="noopener">ici.</a></p>
+<p><a href="{{ config.autorisation_url }}" class="btn btn-secondary" target="_blank" rel="noopener">Télécharger l'autorisation parentale</a></p>
 
-    <h3>Quelques règles :</h3>
-    <ul>
-      <li>pas de magnésie en poudre (problèmes de propreté et de « pollution de l'air » dans l'espace restreint de la salle)</li>
-      <li>si possible, merci de désescalader des voies</li>
-      <li>penser à faire la parade pour les autres grimpeurs</li>
-      <li>ne pas rester sous les voies afin de diminuer les risques d'accident</li>
-      <li>ne pas courir, jouer, faire des acrobaties, etc. sur les tapis…</li>
-    </ul>
+### Quelques règles
 
-    <h3>Tarif :</h3>
-    <p>L'adhésion au club et la licence FFCAM obligatoire pour accéder à la salle :</p>
-    <ul>
-      <li>adhésion au club : 10€ inclus lors du paiement de la <a href="https://lstu.fr/ffcam" target="_blank" rel="noopener">licence FFCAM</a>.</li>
-      <li><a href="https://lstu.fr/ffcam" target="_blank" rel="noopener">adhésion FFCAM</a> variable en fonction de l'âge, de l'adhésion d'autres membres de la famille. Détail des tarifs <a href="https://www.ffcam.fr/csx/scripts/downloader2.php?filename=STADATA_FFCAM/fichier/d5/c3/383603so4ysq&mime=application%2Fpdf&originalname=D_tails_des_tarifs_nationaux_2023-2024.pdf" target="_blank" rel="noopener">ici</a>.</li>
-      <li>Accès à la salle à l’année : 60€ (via <a href="https://www.helloasso.com/associations/les-caillasses/adhesions/club-les-caillasses-2025-2026" target="_blank" rel="noopener">HelloAsso</a>)</li>
-    </ul>
+- Pas de magnésie en poudre (problèmes de propreté et de « pollution de l'air » dans l'espace restreint de la salle).
+- Si possible, merci de désescalader des voies.
+- Penser à faire la parade pour les autres grimpeurs.
+- Ne pas rester sous les voies afin de diminuer les risques d'accident.
+- Ne pas courir, jouer, faire des acrobaties, etc. sur les tapis…
 
-    <p>Accès pour une séance (sur place) :</p>
-    <ul>
-      <li>5€ pour les licenciés</li>
-      <li>8€ pour les non-licenciés (adhésion FFCAM à la journée)</li>
-    </ul>
+### Tarifs
+
+L'adhésion au club et la licence FFCAM sont obligatoires pour accéder à la salle :
+
+| Formule | Tarif | Détails |
+|---|---|---|
+| **Adhésion au club** | 10 € | Inclus lors du paiement de la licence FFCAM |
+| **Licence FFCAM** | Variable | Selon l'âge et la situation familiale (<a href="{{ config.ffcam_tarifs_url }}" target="_blank" rel="noopener">grille tarifaire</a>) |
+| **Accès salle à l'année** | 60 € | Paiement en ligne via HelloAsso |
+| **Séance à l'unité (licencié)** | 5 € | Sur place |
+| **Séance à l'unité (non-licencié)** | 8 € | Sur place (adhésion FFCAM à la journée incluse) |
+
+<div class="btn-group">
+  <a href="{{ config.helloasso_url }}" class="btn btn-primary" target="_blank" rel="noopener">Accès annuel sur HelloAsso</a>
+  <a href="{{ config.ffcam_url }}" class="btn btn-secondary" target="_blank" rel="noopener">Prendre la licence FFCAM</a>
+</div>
+
   </div>
 
   <div class="salle-sidebar">
@@ -50,13 +55,12 @@ meta_description: La salle de bloc associative du club Les caillasses à l'Abbay
       <div class="map-container">
         <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=5.4228%2C44.7412%2C5.4428%2C44.7512&amp;layer=mapnik&amp;marker=44.7462%2C5.432819" loading="lazy" title="Carte Abbaye de Valcroissant"></iframe>
       </div>
+      <p><a href="https://www.openstreetmap.org/?mlat=44.7462&amp;mlon=5.432819#map=16/44.7462/5.432819" class="btn btn-secondary" target="_blank" rel="noopener">Ouvrir l'itinéraire</a></p>
     </div>
 
     <div class="sidebar-box">
       <h3>Horaires d'ouverture</h3>
-      <p><em>Jusqu’à septembre 2025, les horaires seront annoncés sur le groupe Signal du club</em></p>
-      
-      <p style="margin-top: 14px;"><strong>En période scolaire (septembre 2025) :</strong></p>
+      <p><strong>En période scolaire (saison {{ config.season }}) :</strong></p>
       <ul class="hours-list">
         <li><span>Lundi</span> <span>17:30 - 20:30</span></li>
         <li><span>Mardi</span> <span>17:30 - 20:30</span></li>
@@ -64,7 +68,7 @@ meta_description: La salle de bloc associative du club Les caillasses à l'Abbay
       </ul>
       <p><small>Autres jours et horaires : voir sur le salon Signal de l'association.</small></p>
 
-      <p style="margin-top: 14px;"><strong>Hors période scolaire :</strong></p>
+      <p><strong>Hors période scolaire :</strong></p>
       <p><small>En fonction des disponibilités des ouvreurs, voir sur le salon Signal de l'association.</small></p>
     </div>
   </div>

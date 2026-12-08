@@ -5,25 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ meta_title }}</title>
   <meta name="description" content="{{ meta_description }}">
+  <link rel="canonical" href="{{ canonical_url }}">
 
   <!-- Open Graph / Réseaux sociaux -->
   <meta property="og:title" content="{{ meta_title }}">
   <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="{{ hero_image }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ og_image }}">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/logo.png">
-
-  <!-- Google Fonts: Lato -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
 
   <!-- Feuilles de style -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Aller au contenu</a>
 
   <!-- En-tête du site -->
   <header class="site-header">
@@ -34,8 +32,8 @@
       </a>
 
       <!-- Bouton menu mobile -->
-      <button class="nav-toggle" aria-label="Menu de navigation" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="nav-toggle" aria-label="Menu de navigation" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -43,25 +41,22 @@
       </button>
 
       <!-- Menu de navigation principal -->
-      <nav>
+      <nav aria-label="Navigation principale">
         <ul class="nav-menu">
-          <li class="nav-item nav-item-dropdown">
-            <a href="index.html" class="nav-link {{ active_accueil }}">
-              <span>Accueil</span>
-              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </a>
-            <ul class="dropdown-menu">
-              <li class="dropdown-item"><a href="index.html" class="{{ active_index }}">Accueil</a></li>
-              <li class="dropdown-item"><a href="les-cours.html" class="{{ active_cours }}">Les cours</a></li>
-              <li class="dropdown-item"><a href="la-salle.html" class="{{ active_salle }}">La salle</a></li>
-              <li class="dropdown-item"><a href="info-falaises.html" class="{{ active_falaises }}">Info Falaises</a></li>
-              <li class="dropdown-item"><a href="autres-activites.html" class="{{ active_autres }}">Autres activités</a></li>
-            </ul>
+          <li class="nav-item">
+            <a href="index.html" class="nav-link {{ active_index }}" {{ aria_current_index }}>Accueil</a>
           </li>
           <li class="nav-item">
-            <a href="historique.html" class="nav-link {{ active_historique }}">Historique</a>
+            <a href="les-cours.html" class="nav-link {{ active_cours }}" {{ aria_current_cours }}>Les cours</a>
+          </li>
+          <li class="nav-item">
+            <a href="la-salle.html" class="nav-link {{ active_salle }}" {{ aria_current_salle }}>La salle</a>
+          </li>
+          <li class="nav-item">
+            <a href="info-falaises.html" class="nav-link {{ active_falaises }}" {{ aria_current_falaises }}>Info Falaises</a>
+          </li>
+          <li class="nav-item">
+            <a href="le-club.html" class="nav-link {{ active_club }}" {{ aria_current_club }}>Le club</a>
           </li>
         </ul>
       </nav>
@@ -79,7 +74,11 @@
   </section>
 
   <!-- Contenu principal -->
-  <main class="main-content">
+  <main id="main-content" class="main-content">
+    {% if announcement %}
+    <div class="season-banner" role="status">{{ announcement }}</div>
+    {% endif %}
+
     {% if lead %}
     <p class="intro-lead">{{ lead }}</p>
     {% endif %}
@@ -91,15 +90,21 @@
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-info">
-        <strong>Les Caillasses</strong> – Club d'escalade du Diois (Die, Drôme)
+        <p class="footer-brand"><strong>Les Caillasses</strong> – Club d'escalade du Diois</p>
+        <p class="footer-meta">Abbaye de Valcroissant, 26150 Die · <a href="mailto:{{ config.contact_email }}">{{ config.contact_email }}</a></p>
       </div>
-      <div class="footer-links">
-        <a href="index.html">Accueil</a>
-        <a href="les-cours.html">Les cours</a>
-        <a href="la-salle.html">La salle</a>
-        <a href="info-falaises.html">Info Falaises</a>
-        <a href="autres-activites.html">Autres activités</a>
-        <a href="historique.html">Historique</a>
+      <div class="footer-nav">
+        <div class="footer-links" aria-label="Navigation pied de page">
+          <a href="index.html">Accueil</a>
+          <a href="les-cours.html">Les cours</a>
+          <a href="la-salle.html">La salle</a>
+          <a href="info-falaises.html">Info Falaises</a>
+          <a href="le-club.html">Le club</a>
+        </div>
+        <div class="footer-quick-links" aria-label="Liens rapides">
+          <a href="{{ config.ffcam_url }}" target="_blank" rel="noopener">Licence FFCAM</a>
+          <a href="{{ config.helloasso_url }}" target="_blank" rel="noopener">HelloAsso</a>
+        </div>
       </div>
     </div>
   </footer>

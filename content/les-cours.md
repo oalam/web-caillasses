@@ -7,23 +7,30 @@ meta_description: Les cours d'escalade du club Les caillasses à Die.
 
 Les deux professeurs, Thibault Gaucherand et Thomas Bourley, sont titulaires d'un brevet d'État d'escalade et assurent l'ensemble des cours.
 
-**Cours enfants** : le club propose quatre groupes différents en fonction de l'âge pour les jeunes et les enfants. Ils sont limités en nombre d'élèves. 28 séances sur l'année. Les cours se déroulent à l’extérieur et en salle, les horaires peuvent varier lors des sorties extérieures. L'inscription aux cours donne accès gratuitement à la [salle de bloc](la-salle.html).
+## Cours enfants et ados
 
-- **7-8 ans (CE1-CE2)** samedi 9h-11h, 56h/28 séances. *Complet 2026 - 2027.*
-- **9-10 ans (CM1-CM2)** mercredi 9h30-11h30, 56h/28 séances. *Complet 2026 - 2027.*
-- **11-14 ans (6ème-3ème)** mercredi 13h30-16h, 70h/28 séances. *Complet 2026 - 2027.*
-- **15-17 ans (2nde-Term)** samedi 11h-14h30, 98h/28 séances. *Complet 2026 - 2027.*
+Le club propose quatre groupes en fonction de l'âge, limités en nombre d'élèves (28 séances sur l'année). Les cours se déroulent à l’extérieur et en salle ; les horaires peuvent varier lors des sorties extérieures. L'inscription aux cours donne accès gratuitement à la [salle de bloc](la-salle.html).
 
-<br>
+| Groupe | Créneau | Volume | Statut |
+|---|---|---|---|
+| **7-8 ans (CE1-CE2)** | Samedi 9h - 11h | 56h / 28 séances | <span class="badge-tag badge-complet">Complet {{ config.season }}</span> |
+| **9-10 ans (CM1-CM2)** | Mercredi 9h30 - 11h30 | 56h / 28 séances | <span class="badge-tag badge-complet">Complet {{ config.season }}</span> |
+| **11-14 ans (6ème-3ème)** | Mercredi 13h30 - 16h | 70h / 28 séances | <span class="badge-tag badge-complet">Complet {{ config.season }}</span> |
+| **15-17 ans (2nde-Term)** | Samedi 11h - 14h30 | 98h / 28 séances | <span class="badge-tag badge-complet">Complet {{ config.season }}</span> |
 
-**Cours adultes**, deux cours sont disponibles :
+## Cours adultes
 
-- **adultes, cycle intérieur septembre** mercredi 18-20h, 10h/5 séances. *Complet 2026 - 2027.*
-- **adultes, cycle intérieur novembre** mercredi 18-20h, 10h/ 5 séances. *Complet 2026 - 2027.*
-- **adultes, cycle extérieur printemps** mercredi soir, 20h/10 séances. *Places disponibles.*
-- **adultes, à l'année** samedi, 3 cycles de 3 séances + 3 sorties extérieures. *Complet 2026 - 2027.*
-- **Renforcement** vendredi soir, 70h/28 séances de 2H30. *Réservé aux élèves du club.*
+Cinq formules sont proposées :
+
+| Formule | Créneau | Volume | Statut |
+|---|---|---|---|
+| **Cycle intérieur septembre** | Mercredi 18h - 20h | 10h / 5 séances | <span class="badge-tag badge-complet">Complet {{ config.season }}</span> |
+| **Cycle intérieur novembre** | Mercredi 18h - 20h | 10h / 5 séances | <span class="badge-tag badge-complet">Complet {{ config.season }}</span> |
+| **Cycle extérieur printemps** | Mercredi soir | 20h / 10 séances | <span class="badge-tag badge-dispo">Places disponibles</span> |
+| **À l'année** | Samedi | 3 cycles de 3 séances + 3 sorties extérieures | <span class="badge-tag badge-complet">Complet {{ config.season }}</span> |
+| **Renforcement** | Vendredi soir | 70h / 28 séances de 2h30 | <span class="badge-tag badge-info">Réservé aux élèves du club</span> |
 
 <div class="contact-box">
-  Pour toute demande concernant les cours, merci d'envoyer un courriel à <a href="mailto:cours@lescaillasses.org">coursATlescaillasses.org</a>
+  <p>Pour toute demande concernant les cours et les inscriptions :</p>
+  <p><a href="mailto:{{ config.contact_email }}" class="btn btn-primary">Écrire à {{ config.contact_email }}</a></p>
 </div>

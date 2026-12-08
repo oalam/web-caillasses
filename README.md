@@ -1,115 +1,107 @@
 # Les Caillasses – Club d'escalade du Diois
 
-Site web statique HTML/CSS/JS du club d'escalade « Les Caillasses » (Die, Drôme), reproduit à l'identique d'après l'ancien site Google Sites.
+Site web statique HTML/CSS/JS du club d'escalade « Les Caillasses » (Die, Drôme).
 
-Le site est conçu pour être hébergé facilement sur **GitHub Pages** et modifiable avec de **simples fichiers texte Markdown** sans aucune dépendance logicielle complexe.
+Le site est conçu pour être hébergé gratuitement sur **GitHub Pages** et mis à jour facilement par les bénévoles via de **simples fichiers texte Markdown** et un **fichier de configuration JSON**, sans aucune dépendance logicielle externe.
 
 ---
 
 ## 📁 Structure du projet
 
 ```text
-lescaillasses.org/
-├── content/                     # 📝 FICHIERS TEXTES À MODIFIER
+topo-caillasses/
+├── content/                     # 📝 TEXTES ET CONFIGURATION À MODIFIER
+│   ├── config.json              # Paramètres globaux (saison, liens, email, annonce)
 │   ├── accueil.md               # Page d'accueil (titre, intro, cartes)
 │   ├── les-cours.md             # Horaires, cours enfants/adultes, tarifs cours
 │   ├── la-salle.md              # Règlement, tarifs salle, horaires, plan
 │   ├── info-falaises.md         # Réglementation falaises, zones gypaètes, carte
-│   ├── autres-activites.md      # Autres activités du club
-│   └── historique.md            # Historique du club
+│   └── le-club.md               # Présentation du club, historique, activités, contact
 │
-├── assets/                      # Ressources du site
+├── assets/                      # Ressources du site (CSS, JS, images optimisées)
 │   ├── css/style.css            # Feuille de style CSS
 │   ├── js/main.js               # Menu responsive mobile et interactions
-│   └── images/                  # Toutes les photos et le logo du club
-│       ├── logo.png
-│       ├── hero-diois.jpg
-│       ├── hero-cours.jpg
-│       ├── hero-salle.jpg
-│       ├── hero-autres.jpg
-│       ├── card-cours.jpg
-│       ├── card-salle.jpg
-│       ├── card-falaises.jpg
-│       ├── card-autres.jpg
-│       └── plan-acces-abbaye.png
+│   └── images/                  # Photos, plan d'accès et logo du club
 │
 ├── templates/
 │   └── base.html                # Gabarit HTML partagé (en-tête, navigation, pied de page)
 │
-├── build.py                     # Script Python autonome pour générer le site
-│
-├── index.html                   # Pages HTML statiques générées (prêtes pour le web)
-├── les-cours.html
-├── la-salle.html
-├── info-falaises.html
-├── autres-activites.html
-├── historique.html
-│
-└── .github/workflows/deploy.yml # Déploiement automatique sur GitHub Pages
+├── build.py                     # Script Python autonome (stdlib uniquement)
+├── dist/                        # 📦 Dossier généré automatiquement (ignoré par Git)
+│                                # Contient les pages HTML, redirections, sitemap.xml et assets/
+└── .github/workflows/deploy.yml # Déploiement automatique de dist/ sur GitHub Pages
 ```
 
 ---
 
-## ✏️ Comment modifier le contenu du site ?
+## ⚙️ Modifier la saison, les liens ou afficher une annonce (`content/config.json`)
 
-Pour changer le texte d'une page, il suffit de modifier le fichier correspondant dans le dossier **`content/`** :
+Pour les changements annuels (nouvelle saison, nouveau lien HelloAsso, mise à jour de l'autorisation parentale, ou bandeau d'information temporaire), il suffit de modifier **`content/config.json`** :
+
+- `season` : année sportive affichée sur le site (ex. `"2026 - 2027"`)
+- `helloasso_url` : lien vers la campagne d'adhésion HelloAsso de la saison
+- `ffcam_url` / `ffcam_tarifs_url` : liens FFCAM
+- `autorisation_url` : lien vers le formulaire d'autorisation parentale
+- `contact_email` : adresse e-mail de contact du club (`cours@lescaillasses.org`)
+- `announcement` : message affiché en bandeau en haut du contenu sur toutes les pages (laisser vide `""` pour ne pas afficher de bandeau)
+- `site_url` : URL publique du site (utilisée pour les balises canoniques et `sitemap.xml`)
+
+Les fichiers Markdown et le gabarit utilisent ces valeurs automatiquement via `{{ config.season }}`, `{{ config.helloasso_url }}`, etc.
+
+---
+
+## ✏️ Comment modifier le contenu d'une page ?
+
+Pour changer le texte d'une page, modifiez le fichier correspondant dans **`content/`** :
 
 - **Page d'accueil** : [`content/accueil.md`](content/accueil.md)
 - **Les cours** : [`content/les-cours.md`](content/les-cours.md)
 - **La salle** : [`content/la-salle.md`](content/la-salle.md)
 - **Info Falaises** : [`content/info-falaises.md`](content/info-falaises.md)
-- **Autres activités** : [`content/autres-activites.md`](content/autres-activites.md)
-- **Historique** : [`content/historique.md`](content/historique.md)
+- **Le club** : [`content/le-club.md`](content/le-club.md)
+
+Vous pouvez y écrire en Markdown simple : titres (`##`, `###`), listes (`-`), tableaux (`| Colonne 1 | Colonne 2 |`), images (`![description](assets/images/...)`), séparateurs (`---`), gras (`**texte**`) et liens (`[texte](url)`).
 
 ### Depuis l'interface web de GitHub (le plus simple) :
-1. Naviguez jusqu'au fichier désiré dans le dossier `content/`.
+1. Naviguez jusqu'au fichier désiré dans `content/` (par exemple `content/config.json` ou `content/les-cours.md`).
 2. Cliquez sur l'icône de crayon (✏️ *Edit this file*).
-3. Modifiez le texte.
-4. Cliquez sur le bouton vert **Commit changes**.
-5. Grâce au workflow GitHub Actions inclus, le site se régénère et se met à jour automatiquement en ligne !
+3. Modifiez le texte et cliquez sur **Commit changes**.
+4. Le workflow GitHub Actions reconstruit automatiquement le dossier `dist/` et met le site en ligne !
 
 ### En local sur votre ordinateur :
-1. Modifiez le fichier `.md` dans votre éditeur de texte favori.
-2. Ouvrez un terminal dans le dossier et lancez :
+1. Modifiez `content/config.json` ou un fichier `content/*.md`.
+2. Ouvrez un terminal à la racine du dépôt et lancez :
    ```bash
    python build.py
    ```
    *(ou `python3 build.py` sous Linux/macOS)*
-3. Les fichiers HTML à la racine sont instantanément mis à jour.
+3. Le site complet est généré dans le dossier `dist/` (avec les pages HTML, les redirections `autres-activites.html` et `historique.html` vers `le-club.html`, `sitemap.xml` et `assets/`).
 
 ---
 
 ## 💻 Tester le site en local
 
-Aucune installation complexe n'est nécessaire. Vous pouvez :
+Aucune installation complexe n'est nécessaire. Après avoir lancé `python build.py`, démarrez un serveur local pointant sur `dist/` :
 
-- Soit faire un double-clic sur [`index.html`](index.html) pour l'ouvrir dans votre navigateur web.
-- Soit lancer le serveur web intégré de Python :
-  ```bash
-  python -m http.server 8000
-  ```
-  Puis ouvrir dans votre navigateur : `http://localhost:8000`
+```bash
+python -m http.server 8000 --directory dist
+```
+
+Puis ouvrez dans votre navigateur : `http://localhost:8000`
 
 ---
 
 ## 🚀 Mise en ligne sur GitHub Pages
 
-1. Si ce n'est pas déjà fait, configurez le dépôt distant :
+1. Poussez vos modifications sur la branche `site-statique` :
    ```bash
-   git remote add origin https://github.com/oalam/topo-caillasses.git
+   git push origin site-statique
    ```
-2. Poussez la branche `site-statique` :
-   ```bash
-   git push -u origin site-statique
-   ```
-3. Dans les paramètres du dépôt GitHub :
-   - Allez dans **Settings** > **Pages**
-   - Sous **Build and deployment > Source**, choisissez **GitHub Actions** (recommandé : le site se reconstruira automatiquement via le workflow inclus `.github/workflows/deploy.yml`).
-   - *(Méthode alternative sans workflow)* : vous pouvez aussi choisir **Deploy from a branch**, puis sélectionner la branche **`site-statique`** et le dossier **/ (root)**.
-   - Le site sera en ligne à l'adresse fournie par GitHub Pages !
+2. Dans **Settings > Pages** sur GitHub, vérifiez que **Source** est réglé sur **GitHub Actions**.
+3. Le workflow `.github/workflows/deploy.yml` exécute `python3 build.py` et déploie automatiquement le contenu du dossier `dist/`.
 
 ---
 
 ## 📄 Licence & Crédits
-- Association Les Caillasses (Die).
-- Photos et logo d'origine issus du club Les Caillasses.
+- Association Les Caillasses (Die, Drôme).
+- Photos et logo issus du club Les Caillasses.

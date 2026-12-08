@@ -39,7 +39,7 @@ jobs:
       - name: Téléverser les fichiers du site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: 'dist'
 
       - name: Déployer sur GitHub Pages
         id: deployment
