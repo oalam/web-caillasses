@@ -42,7 +42,8 @@ Pour les changements annuels (nouvelle saison, nouveau lien HelloAsso, mise à j
 - `helloasso_url` : lien vers la campagne d'adhésion HelloAsso de la saison
 - `ffcam_url` / `ffcam_tarifs_url` : liens FFCAM
 - `autorisation_url` : lien vers le formulaire d'autorisation parentale
-- `contact_email` : adresse e-mail de contact du club (`cours@lescaillasses.org`)
+- `topo_url` : lien vers le topo numérique des falaises du Diois
+- `contact_user` / `contact_domain` : adresse e-mail de contact séparée (ex. `"contact"` et `"exemple.org"`, assemblée uniquement au clic en JavaScript pour éviter la lecture par les robots)
 - `announcement` : message affiché en bandeau en haut du contenu sur toutes les pages (laisser vide `""` pour ne pas afficher de bandeau)
 - `site_url` : URL publique du site (utilisée pour les balises canoniques et `sitemap.xml`)
 

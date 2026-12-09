@@ -32,5 +32,5 @@ Cinq formules sont proposées :
 
 <div class="contact-box">
   <p>Pour toute demande concernant les cours et les inscriptions :</p>
-  <p><a href="mailto:{{ config.contact_email }}" class="btn btn-primary">Écrire à {{ config.contact_email }}</a></p>
+  <p><a href="#contact-email" class="btn btn-primary js-contact-email" data-u="{{ config.contact_u }}" data-d="{{ config.contact_d }}">Contacter le club par email</a><noscript> ({{ config.contact_noscript }})</noscript></p>
 </div>

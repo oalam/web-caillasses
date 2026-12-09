@@ -5,6 +5,7 @@ Convertit les fichiers Markdown de content/ et content/config.json en site stati
 Sans dépendance externe (uniquement la bibliothèque standard Python 3).
 """
 
+import base64
 import json
 import os
 import re
@@ -24,6 +25,13 @@ if sys.stderr and hasattr(sys.stderr, 'reconfigure'):
         pass
 
 
+def encode_email_part(value):
+    """Inverse et encode une partie d'adresse e-mail en base64 pour limiter la lecture par les robots."""
+    if not value:
+        return ''
+    return base64.b64encode(value[::-1].encode('utf-8')).decode('ascii')
+
+
 def load_config(content_dir):
     """Charge la configuration globale depuis content/config.json."""
     config_path = os.path.join(content_dir, 'config.json')
@@ -31,7 +39,25 @@ def load_config(content_dir):
         print(f"Avertissement : fichier de configuration introuvable à {config_path}")
         return {}
     with open(config_path, 'r', encoding='utf-8') as f:
-        return json.load(f)
+        config = json.load(f)
+
+    contact_user = str(config.get('contact_user', '')).strip()
+    contact_domain = str(config.get('contact_domain', '')).strip()
+    if (not contact_user or not contact_domain) and '@' in str(config.get('contact_email', '')):
+        parts = str(config.get('contact_email', '')).strip().split('@', 1)
+        contact_user = contact_user or parts[0].strip()
+        contact_domain = contact_domain or parts[1].strip()
+
+    if contact_user and contact_domain:
+        config['contact_u'] = encode_email_part(contact_user)
+        config['contact_d'] = encode_email_part(contact_domain)
+        config['contact_noscript'] = f"{contact_user} [arobase] {contact_domain}"
+    else:
+        config['contact_u'] = ''
+        config['contact_d'] = ''
+        config['contact_noscript'] = ''
+
+    return config
 
 
 def apply_config(text, config):

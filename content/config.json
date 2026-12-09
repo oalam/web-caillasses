@@ -5,7 +5,8 @@
   "ffcam_url": "https://lstu.fr/ffcam",
   "ffcam_tarifs_url": "https://www.ffcam.fr/csx/scripts/downloader2.php?filename=STADATA_FFCAM/fichier/d5/c3/383603so4ysq&mime=application%2Fpdf&originalname=D_tails_des_tarifs_nationaux_2023-2024.pdf",
   "autorisation_url": "https://drive.google.com/file/d/1FjI-oNOE7zROrou7qcY9-SpItkvknlYB/view?usp=drive_link",
-  "contact_email": "cours@lescaillasses.org",
+  "contact_user": "cours",
+  "contact_domain": "lescaillasses.org",
   "topo_url": "https://topo-caillasses.netlify.app",
   "announcement": ""
 }

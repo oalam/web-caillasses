@@ -37,4 +37,21 @@ document.addEventListener('DOMContentLoaded', () => {
       closeNav();
     }
   });
+
+  // Assemblage et ouverture de l'adresse de contact uniquement au clic (anti-spam)
+  const decodePart = (b64) => atob(b64).split('').reverse().join('');
+  document.querySelectorAll('.js-contact-email').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (link.dataset.revealed === 'true') return;
+      e.preventDefault();
+      const u = link.dataset.u;
+      const d = link.dataset.d;
+      if (!u || !d) return;
+      const email = `${decodePart(u)}@${decodePart(d)}`;
+      link.href = `mailto:${email}`;
+      link.textContent = email;
+      link.dataset.revealed = 'true';
+      window.location.href = `mailto:${email}`;
+    });
+  });
 });
