@@ -5,6 +5,14 @@ meta_title: Les caillasses - Info Falaises
 meta_description: Informations falaises et zones d'exclusion des gypaètes barbus dans le Diois / Vercors.
 ---
 
+## Topo numérique des falaises du Diois
+
+Retrouvez le topo numérique des 7 falaises entretenues par le club dans le Diois (informations d'accès publiques, planches tracées et tableaux des voies).
+
+<p><a href="{{ config.topo_url }}" class="btn btn-primary" target="_blank" rel="noopener">Accéder au topo numérique ↗</a></p>
+
+## Zones sensibles et gypaètes barbus
+
 Voici les zones d’exclusion autour des 2 nids de gypaètes barbus de la falaise sud du Vercors. Plus d’informations ici : [parc-du-vercors.fr/gypaetes-barbus](https://www.parc-du-vercors.fr/gypaetes-barbus).
 
 <div class="zone-alert zone-coeur">
