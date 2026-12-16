@@ -359,7 +359,7 @@ def build_site():
         shutil.rmtree(dist_dir)
     os.makedirs(dist_dir, exist_ok=True)
 
-    # Copie assets/ et .nojekyll dans dist/
+    # Copie assets/, .nojekyll et CNAME dans dist/
     assets_src = os.path.join(base_dir, 'assets')
     if os.path.exists(assets_src):
         shutil.copytree(assets_src, os.path.join(dist_dir, 'assets'))
@@ -369,6 +369,11 @@ def build_site():
     if os.path.exists(nojekyll_src):
         shutil.copy2(nojekyll_src, os.path.join(dist_dir, '.nojekyll'))
         print("✓ Copié : .nojekyll -> dist/.nojekyll")
+
+    cname_src = os.path.join(base_dir, 'CNAME')
+    if os.path.exists(cname_src):
+        shutil.copy2(cname_src, os.path.join(dist_dir, 'CNAME'))
+        print("✓ Copié : CNAME -> dist/CNAME")
 
     # Association fichier source markdown -> fichier de sortie HTML
     pages_map = {
