@@ -351,7 +351,7 @@ def build_site():
         base_template = f.read()
 
     config = load_config(content_dir)
-    site_url = str(config.get('site_url', 'https://oalam.github.io/topo-caillasses')).strip().rstrip('/')
+    site_url = str(config.get('site_url', 'https://lescaillasses.org')).strip().rstrip('/')
     announcement = apply_config(str(config.get('announcement', '')).strip(), config)
 
     # Recrée dist/ proprement
