@@ -17,6 +17,18 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/logo.png">
 
+  <!-- Thème clair / sombre (suivi système + préférence manuelle sans flash) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('caillasses-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Feuilles de style -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -30,15 +42,6 @@
         <img src="assets/images/logo.png" alt="Logo du club" class="brand-logo">
         <span class="brand-title">Les caillasses</span>
       </a>
-
-      <!-- Bouton menu mobile -->
-      <button type="button" class="nav-toggle" aria-label="Menu de navigation" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
 
       <!-- Menu de navigation principal -->
       <nav aria-label="Navigation principale">
@@ -63,31 +66,68 @@
           </li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Basculer entre le mode clair et le mode sombre" aria-pressed="false" title="Changer de thème">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Bouton menu mobile -->
+        <button type="button" class="nav-toggle" aria-label="Menu de navigation" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Bannière Hero spécifique à chaque page -->
-  <section class="hero-banner" style="background-image: url('{{ hero_image }}');">
-    <div class="hero-content">
-      <h1 class="hero-title">{{ title }}</h1>
-      {% if subtitle %}
-      <p class="hero-subtitle">{{ subtitle }}</p>
+  <!-- Mise en page cahier de topo : bandeau latéral falaise + contenu principal -->
+  <div class="cahier-layout cahier teinte" data-section="{{ section_id }}">
+    <aside class="bande" aria-hidden="true">
+      <span>{{ title }}</span>
+    </aside>
+
+    <main id="main-content" class="main-content">
+      {% if announcement %}
+      <div class="season-banner" role="status">{{ announcement }}</div>
       {% endif %}
-    </div>
-  </section>
 
-  <!-- Contenu principal -->
-  <main id="main-content" class="main-content">
-    {% if announcement %}
-    <div class="season-banner" role="status">{{ announcement }}</div>
-    {% endif %}
+      <header class="page-header">
+        <h1 class="page-title">{{ title }}</h1>
+        {% if subtitle %}
+        <p class="page-subtitle">{{ subtitle }}</p>
+        {% endif %}
+      </header>
 
-    {% if lead %}
-    <p class="intro-lead">{{ lead }}</p>
-    {% endif %}
+      {% if hero_image %}
+      <figure class="page-illustration">
+        <img src="{{ hero_image }}" alt="{{ title }}" class="page-illustration-img">
+      </figure>
+      {% endif %}
 
-    {{ content }}
-  </main>
+      {% if lead %}
+      <p class="intro-lead">{{ lead }}</p>
+      {% endif %}
+
+      {{ content }}
+    </main>
+  </div>
 
   <!-- Pied de page -->
   <footer class="site-footer">

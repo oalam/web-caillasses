@@ -413,8 +413,17 @@ def build_site():
         og_image = f"{site_url}/{hero_image}"
         sitemap_urls.append(canonical_url)
 
+        section_map = {
+            'index.html': 'accueil',
+            'les-cours.html': 'cours',
+            'la-salle.html': 'salle',
+            'info-falaises.html': 'falaises',
+            'le-club.html': 'club',
+        }
+
         # Contexte pour le gabarit
         context = {
+            'section_id': section_map.get(out_name, 'accueil'),
             'title': meta.get('title', 'Les Caillasses'),
             'subtitle': meta.get('subtitle', ''),
             'meta_title': meta.get('meta_title', 'Les caillasses'),
