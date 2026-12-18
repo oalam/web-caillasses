@@ -32,6 +32,21 @@ def encode_email_part(value):
     return base64.b64encode(value[::-1].encode('utf-8')).decode('ascii')
 
 
+def populate_contact_fields(config, user_key, domain_key, out_prefix, fallback_user='', fallback_domain=''):
+    """Encode une paire utilisateur/domaine dans config sous <out_prefix>_u, _d et _noscript."""
+    user = str(config.get(user_key, '')).strip() or fallback_user
+    domain = str(config.get(domain_key, '')).strip() or fallback_domain
+    if user and domain:
+        config[f'{out_prefix}_u'] = encode_email_part(user)
+        config[f'{out_prefix}_d'] = encode_email_part(domain)
+        config[f'{out_prefix}_noscript'] = f"{user} [arobase] {domain}"
+    else:
+        config[f'{out_prefix}_u'] = ''
+        config[f'{out_prefix}_d'] = ''
+        config[f'{out_prefix}_noscript'] = ''
+    return user, domain
+
+
 def load_config(content_dir):
     """Charge la configuration globale depuis content/config.json."""
     config_path = os.path.join(content_dir, 'config.json')
@@ -41,21 +56,19 @@ def load_config(content_dir):
     with open(config_path, 'r', encoding='utf-8') as f:
         config = json.load(f)
 
-    contact_user = str(config.get('contact_user', '')).strip()
-    contact_domain = str(config.get('contact_domain', '')).strip()
-    if (not contact_user or not contact_domain) and '@' in str(config.get('contact_email', '')):
+    fallback_user = ''
+    fallback_domain = ''
+    if '@' in str(config.get('contact_email', '')):
         parts = str(config.get('contact_email', '')).strip().split('@', 1)
-        contact_user = contact_user or parts[0].strip()
-        contact_domain = contact_domain or parts[1].strip()
+        fallback_user = parts[0].strip()
+        fallback_domain = parts[1].strip()
 
-    if contact_user and contact_domain:
-        config['contact_u'] = encode_email_part(contact_user)
-        config['contact_d'] = encode_email_part(contact_domain)
-        config['contact_noscript'] = f"{contact_user} [arobase] {contact_domain}"
-    else:
-        config['contact_u'] = ''
-        config['contact_d'] = ''
-        config['contact_noscript'] = ''
+    contact_user, contact_domain = populate_contact_fields(
+        config, 'contact_user', 'contact_domain', 'contact', fallback_user, fallback_domain
+    )
+    populate_contact_fields(
+        config, 'club_contact_user', 'club_contact_domain', 'club_contact', contact_user, contact_domain
+    )
 
     return config
 

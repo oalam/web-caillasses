@@ -43,7 +43,8 @@ Pour les changements annuels (nouvelle saison, nouveau lien HelloAsso, mise à j
 - `ffcam_url` / `ffcam_tarifs_url` : liens FFCAM
 - `autorisation_url` : lien vers le formulaire d'autorisation parentale
 - `topo_url` : lien vers le topo numérique des falaises du Diois
-- `contact_user` / `contact_domain` : adresse e-mail de contact séparée (ex. `"contact"` et `"exemple.org"`, assemblée uniquement au clic en JavaScript pour éviter la lecture par les robots)
+- `contact_user` / `contact_domain` : adresse e-mail de contact pour la page « Les cours » séparée (ex. `"contact"` et `"exemple.org"`, assemblée uniquement au clic en JavaScript pour éviter la lecture par les robots)
+- `club_contact_user` / `club_contact_domain` : adresse e-mail de contact de la page « Le club » et du pied de page (même format séparé)
 - `announcement` : message affiché en bandeau en haut du contenu sur toutes les pages (laisser vide `""` pour ne pas afficher de bandeau)
 - `site_url` : URL publique du site (utilisée pour les balises canoniques et `sitemap.xml`)
 
